@@ -135,6 +135,14 @@ export const TOOLS: ToolMeta[] = [
     category: 'data',
     status: 'ready',
   },
+  {
+    id: 'pdf-splitter',
+    name: 'PDF Page Splitter',
+    description: 'Upload a PDF and split it into individual pages. Preview, select, and download as separate PDFs or a ZIP archive.',
+    icon: '📄',
+    category: 'misc',
+    status: 'ready',
+  },
 ];
 
 export const getToolById = (id: string): ToolMeta | undefined =>

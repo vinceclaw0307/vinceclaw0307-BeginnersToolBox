@@ -16,6 +16,7 @@ const TOOL_IDS = [
   'music-box-designer',
   'tuner',
   'jsonpath',
+  'pdf-splitter',
 ];
 
 test('home page loads and shows tool cards', async ({ page }) => {
@@ -242,6 +243,17 @@ test('tuner renders note display, meter, and controls', async ({ page }) => {
 test('music page shows tuner card', async ({ page }) => {
   await page.goto('/#/music');
   await expect(page.getByText('Tuner')).toBeVisible();
+});
+
+test('pdf splitter renders drop zone', async ({ page }) => {
+  await page.goto('/#/tools/pdf-splitter');
+  await expect(page.locator('.tool-layout')).toBeVisible();
+  await expect(page.locator('.pdf-drop-zone')).toBeVisible();
+});
+
+test('dev page shows pdf splitter card', async ({ page }) => {
+  await page.goto('/#/dev');
+  await expect(page.getByText('PDF Page Splitter')).toBeVisible();
 });
 
 for (const id of TOOL_IDS) {

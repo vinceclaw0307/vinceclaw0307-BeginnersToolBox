@@ -7,6 +7,8 @@ import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams, use
 import { TOOLS, type ToolMeta } from './registry/tools';
 import { ToolCard } from './components/ToolCard';
 import { ToolPage } from './components/ToolPage';
+import { Pagination } from './components/Pagination';
+import { usePagination } from './hooks/usePagination';
 
 const Base64Tool = lazy(() => import('./tools/base64/Base64Tool').then(m => ({ default: m.Base64Tool })));
 const JsonFormatterTool = lazy(() => import('./tools/json-formatter/JsonFormatterTool').then(m => ({ default: m.JsonFormatterTool })));
@@ -23,6 +25,7 @@ const MetronomeTool = lazy(() => import('./tools/metronome/MetronomeTool').then(
 const MusicBoxDesignerTool = lazy(() => import('./tools/music-box-designer/MusicBoxDesignerTool').then(m => ({ default: m.MusicBoxDesignerTool })));
 const TunerTool = lazy(() => import('./tools/tuner/TunerTool').then(m => ({ default: m.TunerTool })));
 const JsonPathTool = lazy(() => import('./tools/jsonpath/JsonPathTool').then(m => ({ default: m.JsonPathTool })));
+const PdfSplitterTool = lazy(() => import('./tools/pdf-splitter/PdfSplitterTool').then(m => ({ default: m.PdfSplitterTool })));
 const SettingsPage = lazy(() => import('./tools/settings/SettingsPage').then(m => ({ default: m.SettingsPage })));
 
 function renderTool(id: string) {
@@ -42,6 +45,7 @@ function renderTool(id: string) {
     case 'music-box-designer': return <MusicBoxDesignerTool />;
     case 'tuner': return <TunerTool />;
     case 'jsonpath': return <JsonPathTool />;
+    case 'pdf-splitter': return <PdfSplitterTool />;
     default: return <p>Tool not found.</p>;
   }
 }
@@ -62,6 +66,7 @@ function HomePage() {
   const [searchParams] = useSearchParams();
   const query = (searchParams.get('q') ?? '').slice(0, 80);
   const filtered = filterTools(TOOLS, query);
+  const { currentPage, totalPages, pagedItems, setPage } = usePagination(filtered);
 
   return (
     <section className="tools-section">
@@ -72,7 +77,7 @@ function HomePage() {
           : `${TOOLS.length} tools · No account needed · 100% in-browser`}
       </p>
       <div className="tools-grid">
-        {filtered.map((tool) => (
+        {pagedItems.map((tool) => (
           <ToolCard
             key={tool.id}
             tool={tool}
@@ -80,6 +85,7 @@ function HomePage() {
           />
         ))}
       </div>
+      <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setPage} />
     </section>
   );
 }
@@ -88,13 +94,14 @@ function DataFormatsPage() {
   const navigate = useNavigate();
   const dataFormatToolIds = ['json-formatter', 'data-converter', 'json-diff', 'jsonpath'];
   const dataFormatTools = TOOLS.filter((tool) => dataFormatToolIds.includes(tool.id));
+  const { currentPage, totalPages, pagedItems, setPage } = usePagination(dataFormatTools);
 
   return (
     <section className="tools-section">
       <h2 className="tools-section__title">Data Formats</h2>
       <p className="tools-section__sub">JSON, YAML, CSV, and more (in-browser).</p>
       <div className="tools-grid">
-        {dataFormatTools.map((tool) => (
+        {pagedItems.map((tool) => (
           <ToolCard
             key={tool.id}
             tool={tool}
@@ -102,6 +109,7 @@ function DataFormatsPage() {
           />
         ))}
       </div>
+      <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setPage} />
     </section>
   );
 }
@@ -109,13 +117,14 @@ function DataFormatsPage() {
 function MusicPage() {
   const navigate = useNavigate();
   const musicTools = TOOLS.filter((tool) => tool.category === 'music');
+  const { currentPage, totalPages, pagedItems, setPage } = usePagination(musicTools);
 
   return (
     <section className="tools-section">
       <h2 className="tools-section__title">Music</h2>
       <p className="tools-section__sub">Browser-based music tools — no plugins needed.</p>
       <div className="tools-grid">
-        {musicTools.map((tool) => (
+        {pagedItems.map((tool) => (
           <ToolCard
             key={tool.id}
             tool={tool}
@@ -123,6 +132,7 @@ function MusicPage() {
           />
         ))}
       </div>
+      <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setPage} />
     </section>
   );
 }
@@ -131,13 +141,14 @@ function TextPage() {
   const navigate = useNavigate();
   const textToolIds = ['markdown-preview', 'regex-tester'];
   const textTools = TOOLS.filter((tool) => textToolIds.includes(tool.id));
+  const { currentPage, totalPages, pagedItems, setPage } = usePagination(textTools);
 
   return (
     <section className="tools-section">
       <h2 className="tools-section__title">Text</h2>
       <p className="tools-section__sub">Tools for working with text and patterns.</p>
       <div className="tools-grid">
-        {textTools.map((tool) => (
+        {pagedItems.map((tool) => (
           <ToolCard
             key={tool.id}
             tool={tool}
@@ -145,6 +156,7 @@ function TextPage() {
           />
         ))}
       </div>
+      <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setPage} />
     </section>
   );
 }
@@ -153,13 +165,14 @@ function EncodingPage() {
   const navigate = useNavigate();
   const encodingToolIds = ['base64', 'url-encoder', 'hash-generator'];
   const encodingTools = TOOLS.filter((tool) => encodingToolIds.includes(tool.id));
+  const { currentPage, totalPages, pagedItems, setPage } = usePagination(encodingTools);
 
   return (
     <section className="tools-section">
       <h2 className="tools-section__title">Encoding</h2>
       <p className="tools-section__sub">Encode, decode, and hash data in-browser.</p>
       <div className="tools-grid">
-        {encodingTools.map((tool) => (
+        {pagedItems.map((tool) => (
           <ToolCard
             key={tool.id}
             tool={tool}
@@ -167,21 +180,23 @@ function EncodingPage() {
           />
         ))}
       </div>
+      <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setPage} />
     </section>
   );
 }
 
 function DevPage() {
   const navigate = useNavigate();
-  const devToolIds = ['color-converter', 'timestamp-converter', 'uuid-generator'];
+  const devToolIds = ['color-converter', 'timestamp-converter', 'uuid-generator', 'pdf-splitter'];
   const devTools = TOOLS.filter((tool) => devToolIds.includes(tool.id));
+  const { currentPage, totalPages, pagedItems, setPage } = usePagination(devTools);
 
   return (
     <section className="tools-section">
       <h2 className="tools-section__title">Dev</h2>
       <p className="tools-section__sub">Handy utilities for developers.</p>
       <div className="tools-grid">
-        {devTools.map((tool) => (
+        {pagedItems.map((tool) => (
           <ToolCard
             key={tool.id}
             tool={tool}
@@ -189,6 +204,7 @@ function DevPage() {
           />
         ))}
       </div>
+      <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setPage} />
     </section>
   );
 }

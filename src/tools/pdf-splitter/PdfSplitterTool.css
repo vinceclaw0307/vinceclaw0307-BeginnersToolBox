@@ -1,0 +1,131 @@
+/* ── Drop zone ──────────────────────────────────────────── */
+.pdf-drop-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-6, 3rem) var(--space-4);
+  border: 2px dashed var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+  background: transparent;
+}
+
+.pdf-drop-zone:hover,
+.pdf-drop-zone--active {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 6%, transparent);
+}
+
+.pdf-drop-zone__icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.pdf-drop-zone__text {
+  margin: 0;
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
+.pdf-drop-zone__hint {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* ── Page header (label + action buttons) ───────────────── */
+.pdf-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.pdf-page-header__actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* ── Page grid ──────────────────────────────────────────── */
+.pdf-page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+/* ── Individual page card ───────────────────────────────── */
+.pdf-page-card {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  background: var(--color-surface);
+}
+
+.pdf-page-card:hover {
+  border-color: var(--color-accent);
+}
+
+.pdf-page-card--selected {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+
+/* thumbnail area */
+.pdf-page-card__thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  min-height: 120px;
+  overflow: hidden;
+}
+
+.pdf-page-card__thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pdf-page-card__placeholder {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  padding: var(--space-2);
+  text-align: center;
+}
+
+/* footer row with checkbox, label, download */
+.pdf-page-card__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: var(--text-xs);
+}
+
+.pdf-page-card__label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text-muted);
+}
+
+.pdf-page-card__dl {
+  padding: 2px 6px;
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}

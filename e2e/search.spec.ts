@@ -37,7 +37,7 @@ test('search: Escape clears query and shows all tools', async ({ page }) => {
   await page.locator(SEARCH).press('Escape');
 
   await expect(page.locator(SEARCH)).toHaveValue('');
-  await expect(page.locator('.tool-card')).toHaveCount(15);
+  await expect(page.locator(".tool-card")).toHaveCount(10); // PAGE_SIZE
 });
 
 test('search: result count shown while filtering', async ({ page }) => {
