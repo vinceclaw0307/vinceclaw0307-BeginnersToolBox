@@ -13,7 +13,8 @@
 }
 
 .pdf-upload-area:hover,
-.pdf-upload-area:focus-visible {
+.pdf-upload-area:focus-visible,
+.pdf-upload-area--dragging {
   border-color: var(--color-accent);
   background: color-mix(in srgb, var(--color-accent) 5%, var(--color-surface));
   outline: none;

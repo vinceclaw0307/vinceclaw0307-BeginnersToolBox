@@ -15,14 +15,34 @@ export function PdfPageSplitterTool() {
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
   const [result, setResult] = useState<{ originalPages: number; splitPages: number } | null>(null);
+  const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0] ?? null;
+  function selectFile(f: File | null) {
     setFile(f);
     setStatus('idle');
     setError('');
     setResult(null);
+  }
+
+  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    selectFile(e.target.files?.[0] ?? null);
+  }
+
+  function handleDragOver(e: React.DragEvent<HTMLDivElement>) {
+    e.preventDefault();
+    setDragging(true);
+  }
+
+  function handleDragLeave() {
+    setDragging(false);
+  }
+
+  function handleDrop(e: React.DragEvent<HTMLDivElement>) {
+    e.preventDefault();
+    setDragging(false);
+    const f = e.dataTransfer.files[0] ?? null;
+    selectFile(f);
   }
 
   async function handleSplit() {
@@ -58,12 +78,15 @@ export function PdfPageSplitterTool() {
       <div className="tool-panel">
         <label className="tool-label">PDF File</label>
         <div
-          className="pdf-upload-area"
+          className={`pdf-upload-area${dragging ? ' pdf-upload-area--dragging' : ''}`}
           onClick={() => inputRef.current?.click()}
           role="button"
           tabIndex={0}
           onKeyDown={(e) => e.key === 'Enter' && inputRef.current?.click()}
           aria-label="Upload PDF file"
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
         >
           <input
             ref={inputRef}
@@ -78,7 +101,7 @@ export function PdfPageSplitterTool() {
               {file.name} <span className="pdf-upload-filesize">({formatFileSize(file.size)})</span>
             </span>
           ) : (
-            <span className="pdf-upload-placeholder">Click to select a PDF file</span>
+            <span className="pdf-upload-placeholder">Click or drag a PDF file here</span>
           )}
         </div>
       </div>

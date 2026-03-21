@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
-import { writeFileSync, mkdirSync } from 'fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -25,7 +25,7 @@ test('pdf-page-splitter tool page loads', async ({ page }) => {
   await page.goto('/#/tools/pdf-page-splitter');
   await expect(page.getByRole('button', { name: 'Split Pages' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Split Pages' })).toBeDisabled();
-  await expect(page.getByText('Click to select a PDF file')).toBeVisible();
+  await expect(page.getByText('Click or drag a PDF file here')).toBeVisible();
 });
 
 test('split button becomes enabled after file selection', async ({ page }) => {
@@ -43,6 +43,27 @@ test('full split flow: upload → split → success message shown', async ({ pag
   // Wait for processing to complete — success message confirms download was triggered
   await expect(page.getByRole('status')).toContainText('Done!', { timeout: 15_000 });
   await expect(page.getByRole('status')).toContainText('2 pages → 4 pages');
+});
+
+test('drop zone accepts dragged PDF file', async ({ page }) => {
+  await page.goto('/#/tools/pdf-page-splitter');
+
+  const fileBuffer = readFileSync(FIXTURE_PATH);
+  const dataTransfer = await page.evaluateHandle(
+    ({ buffer, name }: { buffer: number[]; name: string }) => {
+      const bytes = new Uint8Array(buffer);
+      const file = new File([bytes], name, { type: 'application/pdf' });
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      return dt;
+    },
+    { buffer: Array.from(fileBuffer), name: 'test-double-page.pdf' }
+  );
+
+  await page.locator('.pdf-upload-area').dispatchEvent('drop', { dataTransfer });
+
+  await expect(page.getByRole('button', { name: 'Split Pages' })).toBeEnabled();
+  await expect(page.getByText('test-double-page.pdf')).toBeVisible();
 });
 
 test('shows error for oversized file', async ({ page }) => {
