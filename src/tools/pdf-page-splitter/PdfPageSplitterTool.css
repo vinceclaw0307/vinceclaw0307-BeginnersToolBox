@@ -1,0 +1,39 @@
+.pdf-upload-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  cursor: pointer;
+  background: var(--color-surface);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+  text-align: center;
+}
+
+.pdf-upload-area:hover,
+.pdf-upload-area:focus-visible {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 5%, var(--color-surface));
+  outline: none;
+}
+
+.pdf-upload-input {
+  display: none;
+}
+
+.pdf-upload-placeholder {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.pdf-upload-filename {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  word-break: break-all;
+}
+
+.pdf-upload-filesize {
+  color: var(--color-text-muted);
+}

@@ -24,6 +24,7 @@ const MusicBoxDesignerTool = lazy(() => import('./tools/music-box-designer/Music
 const TunerTool = lazy(() => import('./tools/tuner/TunerTool').then(m => ({ default: m.TunerTool })));
 const JsonPathTool = lazy(() => import('./tools/jsonpath/JsonPathTool').then(m => ({ default: m.JsonPathTool })));
 const SettingsPage = lazy(() => import('./tools/settings/SettingsPage').then(m => ({ default: m.SettingsPage })));
+const PdfPageSplitterTool = lazy(() => import('./tools/pdf-page-splitter/PdfPageSplitterTool').then(m => ({ default: m.PdfPageSplitterTool })));
 
 function renderTool(id: string) {
   switch (id) {
@@ -42,6 +43,7 @@ function renderTool(id: string) {
     case 'music-box-designer': return <MusicBoxDesignerTool />;
     case 'tuner': return <TunerTool />;
     case 'jsonpath': return <JsonPathTool />;
+    case 'pdf-page-splitter': return <PdfPageSplitterTool />;
     default: return <p>Tool not found.</p>;
   }
 }

@@ -10,7 +10,7 @@ export interface ToolMeta {
   name: string;
   description: string;
   icon: string;
-  category: 'text' | 'data' | 'color' | 'math' | 'web' | 'misc' | 'music';
+  category: 'text' | 'data' | 'color' | 'math' | 'web' | 'misc' | 'music' | 'documents';
   status: 'planned' | 'wip' | 'ready';
 }
 
@@ -133,6 +133,14 @@ export const TOOLS: ToolMeta[] = [
     description: 'Query JSON with JSONPath expressions like $.store.book[*].title or $..price.',
     icon: '🔎',
     category: 'data',
+    status: 'ready',
+  },
+  {
+    id: 'pdf-page-splitter',
+    name: 'PDF Page Splitter',
+    description: 'Split double-page PDF spreads into individual pages by cutting each page vertically in half.',
+    icon: '📄',
+    category: 'documents',
     status: 'ready',
   },
 ];

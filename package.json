@@ -21,6 +21,7 @@
     "codemirror": "^6.0.2",
     "jsonpath-plus": "^10.4.0",
     "papaparse": "^5.5.3",
+    "pdf-lib": "^1.17.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.13.1",
